@@ -4,7 +4,7 @@
 <meta name="description" content="Videojuegos personalizados con tu gente adentro: pelea, plataformas, oficina, cumple y pareja. Probá los demos gratis y pedí el tuyo por WhatsApp.">
 <meta property="og:title" content="Lo de Don Arcadio: videojuegos con tu gente">
 <meta property="og:description" content="Probá los demos gratis y pedí el tuyo por WhatsApp.">
-<meta property="og:url" content="https://lodedonarcadio.netlify.app/">
+<meta property="og:url" content="https://lodedonarcadio.github.io/">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Lilita+One&family=Press+Start+2P&family=Metal+Mania&family=Nunito+Sans:wght@500;700;800&display=swap">
 <style>
@@ -96,7 +96,7 @@ h1,h2,h3{margin:0;line-height:1.15;text-wrap:balance}h2{font:400 clamp(28px,4.6v
 <section class="band" id="demos"><div class="in">
 <h2>Elegí tu juego</h2><p class="lead">Cada uno tiene su estilo. Poné a tu gente y tus frases, y probalo al instante. Si te gusta, nos mandás el pedido ya armado.</p>
 <div id="tabs" role="tablist" aria-label="Juegos"></div>
-<div class="play"><div class="fijo"><div id="stage"><canvas id="gc" width="840" height="1120" tabindex="0" aria-label="Pantalla del juego"></canvas><div id="ov"></div><span class="led">PC 07</span><button id="snd" aria-pressed="true">Sonido: sí</button></div><div class="pie"></div><div class="base"></div></div>
+<div class="play"><div class="fijo"><div id="stage"><canvas id="gc" width="840" height="1120" tabindex="0" aria-label="Pantalla del juego"></canvas><div id="ov"></div><span class="led">PC 07</span><button id="grande" aria-pressed="false">Pantalla completa</button><button id="snd" aria-pressed="true">Sonido: sí</button></div><div class="pie"></div><div class="base"></div></div>
 <div class="win panel" id="armar"><div class="tb"><span>Armá tu juego</span><i aria-hidden="true">_</i><i aria-hidden="true">□</i><i aria-hidden="true" class="x">×</i></div><div class="cu" id="ed"></div></div></div></div></section>
 
 <style>
@@ -117,6 +117,11 @@ h1,h2,h3{margin:0;line-height:1.15;text-wrap:balance}h2{font:400 clamp(28px,4.6v
 #faq{background:#e0246f}#faq h2{color:#fff;margin-bottom:22px}#faq dl{margin:0;padding:18px clamp(14px,3vw,30px) 24px;background:#fff;display:grid;gap:4px}
 #faq dt{font-weight:700;color:#c2185b;margin-top:12px}#faq dd{margin:0;color:#1c1638}#faq dt::before{content:"Vos: ";color:#6b647f}#faq dd::before{content:"Don Arcadio: ";font-weight:700;color:#2236b8}
 footer{background:#12807f;color:#fff;text-align:center}footer h2{margin-bottom:20px}footer p{margin-top:18px;font-size:14.5px}
+#grande{position:absolute;right:150px;bottom:10px;min-height:38px;border-radius:7px;border:2px solid #8f876c;background:linear-gradient(#fff,#ddd5ba);color:var(--ink);padding:6px 12px;font-weight:800;font-size:14px;cursor:pointer}
+body.full{overflow:hidden}body.full::before{content:"";position:fixed;inset:0;background:#0b0a14f2;z-index:59}
+body.full .fijo{position:static}body.full #bar{z-index:1}
+#stage.full{position:fixed;top:50%;left:50%;translate:-50% -50%;width:min(100vw,calc((100dvh - 70px)*.75));z-index:60;border-radius:0 0 14px 14px}
+@media(max-width:480px){#grande{right:122px;bottom:7px;padding:6px 9px}#stage.full{width:min(100vw,calc((100dvh - 62px)*.75))}}
 </style>
 <section class="band" id="faq"><div class="in"><h2>Preguntas</h2><div class="win"><div class="tb"><span>Chat con Don Arcadio</span><i aria-hidden="true">_</i><i aria-hidden="true">□</i><i aria-hidden="true" class="x">×</i></div><dl><dt>¿Cuánto tarda?</dt><dd>Depende del juego y de cuántos personajes sean. Te confirmamos la fecha de entrega antes de que pagues la seña.</dd><dt>¿Qué fotos sirven?</dt><dd>De frente, con buena luz y una por persona. Con el celular alcanza.</dd><dt>¿Puedo incluir a cualquiera?</dt><dd>A quien te haya dado permiso. Si hay menores, tienen que autorizar sus padres o tutores.</dd><dt>¿Quién puede ver el juego?</dt><dd>Quien tenga el link. Lo compartís vos, con quien quieras.</dd><dt>¿Puede salir un personaje famoso?</dt><dd>Los de películas, series o videojuegos tienen dueño, así que no. Creamos uno original para vos.</dd></dl></div></div></section>
 <footer class="band"><h2>¿A quién metemos en un juego?</h2><a class="btn" href="#armar">Armar mi juego</a><p id="num"></p><p>Los personajes y los puntajes de los demos son inventados.</p></footer>
@@ -155,4 +160,5 @@ const ICO=()=>{$('ico').innerHTML=D.map((d,i)=>`<button type="button" data-i="${
 $('ico').onclick=e=>{const b=e.target.closest('button');if(!b)return;tab=+b.dataset.i;tabs();home();$('demos').scrollIntoView({behavior:calm?'auto':'smooth'})};
 extra.push(()=>{if(hs&&!calm)hero(T)});steps();document.fonts?.load('20px "Lilita One"').then(steps);arrancar();
 }
-</script></body></html>
+</script><script>{const g=document.getElementById('grande'),st=document.getElementById('stage'),set=on=>{st.classList.toggle('full',on);document.body.classList.toggle('full',on);g.textContent=on?'Salir':'Pantalla completa';g.setAttribute('aria-pressed',on);document.getElementById('gc').focus({preventScroll:true})};g.onclick=()=>set(!st.classList.contains('full'));addEventListener('keydown',e=>{if(e.key=='Escape'&&st.classList.contains('full'))set(false)})}</script>
+</body></html>

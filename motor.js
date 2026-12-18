@@ -66,7 +66,7 @@ const W=420,H=560,cv=$('gc'),X=cv.getContext('2d');
 const NICO={sk:2,hc:0,hs:2,sh:1},JEFA={sk:1,hc:4,hs:3,sh:5},COMP=[{sk:3,hc:0,hs:0,sh:4},{sk:0,hc:3,hs:3,sh:3},{sk:2,hc:4,hs:4,sh:2}];
 const INV=['Corto','Largo','Rulos','Rodete','Pelado'];
 const JUEGOS=['oficina','cumple','pareja','pelea','barrio'];
-const me={n:'Caro',sk:1,hc:1,hs:1,sh:0},OT=[{n:'La jefa',...JEFA},{n:'Abuela Chela',sk:0,hc:4,hs:3,sh:1},{n:'Nico',...NICO},{n:'Tía Marta',sk:1,hc:5,hs:3,sh:2},{n:'Beto',sk:2,hc:0,hs:2,sh:1}];let EX=[];
+const me={n:'Vos',sk:1,hc:1,hs:1,sh:0},OT=[{n:'La jefa',...JEFA},{n:'Abuela Chela',sk:0,hc:4,hs:3,sh:1},{n:'Nico',...NICO},{n:'Tía Marta',sk:1,hc:5,hs:3,sh:2},{n:'Beto',sk:2,hc:0,hs:2,sh:1}];let EX=[];
 const DEF=[{titulo:'¿Quién sobrevive al año?',tarde:'¿Recién llegás?',tema:'Tema 14 de 37: varios',p1:'Urgente',p2:'Es cortito',p3:'Para ayer',final:'Gracias por aguantar este año. El que viene, más mate y menos reuniones.'},
 {titulo:'Atajá la fiesta',cartel:'¡Feliz cumple!',torta:'¡Torta!',papel:'La cuenta',r2:'Tía Marta',r3:'Primo Tito',final:'¡Que cumplas muchos más! Te queremos, aunque no hayas lavado los platos.'},
 {titulo:'Nuestra historia',h1:'Se conocieron en un asado',h2:'Primer viaje: llovió todo',h3:'Adoptaron a Tereré',h4:'Se mudaron con 40 cajas',masc:'Tereré',tipo:'Perro',final:'Elegiría esta historia mil veces. Hasta las 40 cajas.'},
