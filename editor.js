@@ -1,6 +1,6 @@
 /* Formulario del pedido. Lo usan la página de venta y el taller. */
 const ED=(()=>{
-const q2=()=>[me,OT[tab],...EX];let cur=0,al=()=>{},KEY='prota-borrador';
+const q2=()=>[me,OT[tab],...EX];let cur=0,al=()=>{},KEY='prota-borrador-2';
 const ROL=[['Protagonista','Quien manda'],['Cumpleañero','Rival a vencer'],['Vos','Tu pareja'],['Peleador','Rival'],['Protagonista','Quien te espera']];
 const crop=q=>{if(!q.img){return}const i=q.img,c=document.createElement('canvas');c.width=c.height=240;q.pz??=1.4;q.po??=[0,0];const b=Math.min(i.width,i.height)/q.pz;q.po=[cl(q.po[0],-(i.width-b)/2,(i.width-b)/2),cl(q.po[1],-(i.height-b)/2,(i.height-b)/2)];c.getContext('2d').drawImage(i,(i.width-b)/2+q.po[0],(i.height-b)/2+q.po[1],b,b,0,0,240,240);q.photo=c};
 const guardar=()=>{try{localStorage.setItem(KEY,JSON.stringify({tab,yo:cara(me),ot:OT.map(cara),ex:EX.map(cara),t:TX,fecha:$('e-fecha')?.value,notas:$('e-notas')?.value}))}catch{}};
