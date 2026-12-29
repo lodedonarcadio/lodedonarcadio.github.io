@@ -5,6 +5,12 @@
 <meta property="og:title" content="Lo de Don Arcadio: videojuegos con tu gente">
 <meta property="og:description" content="Probá los demos gratis y pedí el tuyo por WhatsApp.">
 <meta property="og:url" content="https://lodedonarcadio.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://lodedonarcadio.github.io/vista-previa.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icono.png">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Lilita+One&family=Press+Start+2P&family=Metal+Mania&family=Nunito+Sans:wght@500;700;800&display=swap">
 <style>
@@ -126,7 +132,7 @@ body.full .fijo{position:static}body.full #bar{z-index:1}
 <section class="band" id="faq"><div class="in"><h2>Preguntas</h2><div class="win"><div class="tb"><span>Chat con Don Arcadio</span><i aria-hidden="true">_</i><i aria-hidden="true">□</i><i aria-hidden="true" class="x">×</i></div><dl><dt>¿Cuánto tarda?</dt><dd>Depende del juego y de cuántos personajes sean. Te confirmamos la fecha de entrega antes de que pagues la seña.</dd><dt>¿Qué fotos sirven?</dt><dd>De frente, con buena luz y una por persona. Con el celular alcanza.</dd><dt>¿Puedo incluir a cualquiera?</dt><dd>A quien te haya dado permiso. Si hay menores, tienen que autorizar sus padres o tutores.</dd><dt>¿Quién puede ver el juego?</dt><dd>Quien tenga el link. Lo compartís vos, con quien quieras.</dd><dt>¿Puede salir un personaje famoso?</dt><dd>Los de películas, series o videojuegos tienen dueño, así que no. Creamos uno original para vos.</dd></dl></div></div></section>
 <footer class="band"><h2>¿A quién metemos en un juego?</h2><a class="btn" href="#armar">Armar mi juego</a><p id="num"></p><p>Los personajes y los puntajes de los demos son inventados.</p></footer>
 
-<script src="datos.js"></script><script src="motor.js"></script><script src="editor.js"></script>
+<script>window.DEMO=true</script><script src="datos.js"></script><script src="motor.js"></script><script src="editor.js"></script>
 <script>
 {
 $('marca').textContent=MARCA;$('num').textContent=WA?'WhatsApp: '+WA.replace(/^595(\d{3})(\d{3})(\d{3})$/,'0$1 $2 $3'):'Vista previa: falta cargar el número de WhatsApp.';
@@ -135,9 +141,9 @@ const reloj=()=>{const d=new Date();$('hora').textContent='PC 07  '+String(d.get
 $('pl').innerHTML=PLANES.map((p,i)=>`<div><span><h3>${p[0]}</h3><p>${p[1]}</p>${p[3]?`<p><b>${p[3]}</b></p>`:''}</span><span class="b"><small>desde</small>Gs. ${p[2]}</span>${i?`<a class="btn" target="_blank" rel="noopener" href="${wa(PEDIR[i])}">Consultar</a>`:'<a class="btn" href="#armar">Armar el mío</a>'}</div>`).join('');
 const o=ED.leer();
 CTA=()=>'<a class="btn g" href="#armar">Quiero uno así</a>';
-const act=()=>{$('pr').textContent=gs(ED.precio());$('prd').textContent=`Regalo con ${2+EX.length} personajes. Para empresas y eventos, lo charlamos.`;$('mandar').href=wa(ED.texto())};
+const act=()=>{$('pr').textContent=gs(ED.precio());$('prd').textContent=`Precio de lanzamiento, primeros 10 pedidos. Regalo con ${2+EX.length} personajes. Para empresas y eventos, lo charlamos.`;$('mandar').href=wa(ED.texto())};
 ED.montar($('ed'),()=>{if($('mandar'))act()},`<div class="dos"><div><label for="e-fecha">¿Para cuándo lo necesitás?</label><input type="date" id="e-fecha"></div><div><label for="e-notas">Algo más que tengamos que saber</label><input type="text" id="e-notas" maxlength="300" autocomplete="off"></div></div>
-<div class="pide"><span class="b" id="pr"></span><p id="prd"></p><div class="row"><button type="button" class="btn" id="probar">Probarlo así</button><a class="btn g" id="mandar" target="_blank" rel="noopener">Mandar el pedido por WhatsApp</a></div><p class="fine">Se abre WhatsApp con todo escrito. Después adjuntá las fotos en ese mismo chat.</p></div>`);
+<div class="pide"><span class="b" id="pr"></span><p id="prd"></p><div class="row"><button type="button" class="btn" id="probar">Probarlo así</button><a class="btn g" id="mandar" target="_blank" rel="noopener">Mandar el pedido por WhatsApp</a></div><p class="fine">La prueba es un demo: los personajes extra y tu mensaje final aparecen en el juego completo.</p><p class="fine">Se abre WhatsApp con todo escrito. Después adjuntá las fotos en ese mismo chat.</p></div>`);
 $('e-fecha').value=o?.fecha||'';$('e-notas').value=o?.notas||'';for(const i of['e-fecha','e-notas'])$(i).addEventListener('input',()=>{ED.guardar();act()});
 $('probar').onclick=()=>{$('stage').scrollIntoView({block:'center',behavior:calm?'auto':'smooth'});start()};
 /* ====== portada y pasos ====== */
